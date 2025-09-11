@@ -1,45 +1,45 @@
-import { useRouter } from 'expo-router';
-import React from 'react';
+import { useRouter } from "expo-router";
+import React from "react";
 import {
-    FlatList,
-    Image,
-    SafeAreaView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-} from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
-import { addToCart } from '../redux/cartSlice';
-import { RootState } from '../redux/store';
+  FlatList,
+  Image,
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+} from "react-native";
+import { useDispatch, useSelector } from "react-redux";
+import { addToCart } from "../redux/cartSlice";
+import { RootState } from "../redux/store";
 
 const dummyProducts = [
   {
-    id: '1',
-    name: 'Lays Chips',
-    price: '$20',
-    image: require('../../assets/images/lays.jpg'),
-    description: 'Crispy and salty potato chips, perfect for snacking.',
+    id: "1",
+    name: "Lays Chips",
+    price: "$20",
+    image: require("../../assets/images/lays.jpg"),
+    description: "Crispy and salty potato chips, perfect for snacking.",
   },
   {
-    id: '2',
-    name: 'Banana',
-    price: '$35',
-    image: require('../../assets/images/banana.jpg'),
-    description: 'Fresh ripe bananas full of natural sweetness.',
+    id: "2",
+    name: "Banana",
+    price: "$35",
+    image: require("../../assets/images/banana.jpg"),
+    description: "Fresh ripe bananas full of natural sweetness.",
   },
   {
-    id: '3',
-    name: 'Tomato',
-    price: '$50',
-    image: require('../../assets/images/tomato.png'),
-    description: 'Juicy red tomatoes, great for cooking or salads.',
+    id: "3",
+    name: "Tomato",
+    price: "$50",
+    image: require("../../assets/images/tomato.png"),
+    description: "Juicy red tomatoes, great for cooking or salads.",
   },
   {
-    id: '4',
-    name: 'Potato',
-    price: '$15',
-    image: require('../../assets/images/potato.jpg'),
-    description: 'Farm fresh potatoes, ideal for fries or curries.',
+    id: "4",
+    name: "Potato",
+    price: "$15",
+    image: require("../../assets/images/potato.jpg"),
+    description: "Farm fresh potatoes, ideal for fries or curries.",
   },
 ];
 
@@ -50,7 +50,7 @@ const HomePage = () => {
 
   const handleAddToCart = (product: (typeof dummyProducts)[0]) => {
     dispatch(addToCart(product));
-    router.push('/cart');
+    router.push("/cart");
   };
 
   const renderItem = ({ item }: { item: (typeof dummyProducts)[0] }) => {
@@ -61,7 +61,7 @@ const HomePage = () => {
         style={styles.card}
         onPress={() =>
           router.push({
-            pathname: '/(tabs)/home',
+            pathname: "/product/[id]",
             params: {
               id: item.id,
               name: item.name,
@@ -79,14 +79,14 @@ const HomePage = () => {
         <Text style={styles.description}>{item.description}</Text>
 
         <TouchableOpacity
-          style={[styles.button, inCart && { backgroundColor: '#4CD964' }]}
+          style={[styles.button, inCart && { backgroundColor: "#4CD964" }]}
           onPress={(e) => {
             e.stopPropagation();
             if (!inCart) handleAddToCart(item);
           }}
         >
           <Text style={styles.buttonText}>
-            {inCart ? 'In Cart' : 'Add to Cart'}
+            {inCart ? "In Cart" : "Add to Cart"}
           </Text>
         </TouchableOpacity>
       </TouchableOpacity>
@@ -101,7 +101,7 @@ const HomePage = () => {
         renderItem={renderItem}
         keyExtractor={(item) => item.id}
         numColumns={2}
-        columnWrapperStyle={{ justifyContent: 'space-between' }}
+        columnWrapperStyle={{ justifyContent: "space-between" }}
       />
     </SafeAreaView>
   );
@@ -113,24 +113,24 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingTop: 50,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     paddingHorizontal: 16,
   },
   heading: {
     fontSize: 20,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginBottom: 12,
   },
   card: {
-    backgroundColor: '#f9f9f9',
+    backgroundColor: "#f9f9f9",
     borderRadius: 12,
     padding: 12,
     marginBottom: 16,
     flex: 1,
     marginHorizontal: 4,
-    alignItems: 'center',
+    alignItems: "center",
     elevation: 2,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOpacity: 0.1,
     shadowRadius: 4,
   },
@@ -142,28 +142,28 @@ const styles = StyleSheet.create({
   },
   name: {
     fontSize: 16,
-    fontWeight: '600',
-    textAlign: 'center',
+    fontWeight: "600",
+    textAlign: "center",
   },
   price: {
     fontSize: 14,
-    color: '#555',
+    color: "#555",
     marginBottom: 4,
   },
   description: {
     fontSize: 12,
-    color: '#777',
-    textAlign: 'center',
+    color: "#777",
+    textAlign: "center",
     marginBottom: 8,
   },
   button: {
-    backgroundColor: '#007AFF',
+    backgroundColor: "#007AFF",
     paddingVertical: 6,
     paddingHorizontal: 12,
     borderRadius: 8,
   },
   buttonText: {
-    color: '#fff',
-    fontWeight: '600',
+    color: "#fff",
+    fontWeight: "600",
   },
 });
