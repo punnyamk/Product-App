@@ -107,11 +107,18 @@ const Orders = () => {
           </View>
         </View>
 
+        <View>
+          <Text>per / carton </Text>
+        </View>
+        <TouchableOpacity style={styles.box}>
+          <Text style={styles.label}>Per Carton</Text>
+          <Ionicons name="chevron-down" size={18} color="#888" />
+        </TouchableOpacity>
+
         <TouchableOpacity style={styles.chatBtn}>
           <Text style={styles.chatText}>💬 Chat with us</Text>
           <Ionicons name="chevron-forward" size={16} color="black" />
         </TouchableOpacity>
-
         <CollapsibleSection
           title="Product Details"
           subtitle="Care Instructions, Pack Contains"
@@ -333,5 +340,32 @@ const styles = StyleSheet.create({
   },
   offertext: {
     color: "white",
+  },
+  box: {
+    flexDirection: "row", // Arrange Text and Icon in a row
+    alignItems: "center", // Center vertically
+    justifyContent: "space-between", // Space between text and icon
+
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+
+    backgroundColor: "#fff",
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: "#eee",
+    width: 140,
+    marginBottom: 10,
+
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    elevation: 2,
+    marginTop: 10,
+  },
+
+  label: {
+    fontSize: 14,
+    color: "#555",
   },
 });
